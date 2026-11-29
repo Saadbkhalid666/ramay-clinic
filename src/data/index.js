@@ -1,12 +1,13 @@
 /* ===== ADD YOUR IMAGES HERE =====
    Paste an image link or a data: URI between the quotes. Empty = placeholder shows.
    hero = hero photo, g1-g4 = gallery, d0-d5 = doctors in card order
-   (Hafiz, Zeeshan, Adeel, Asmaa, Rafia, Nuzhat) */
+   (Hafiz, Ubaid, Adeel, Asmaa, Rafia, Nuzhat) */
 import clinicimg from "../assets/clinicimg.jpg";
 import clinicimg1 from "../assets/clinicimg1.jpg";
 import clinicimg2 from "../assets/clinicimg2.jpg";
 import clinicimg3 from "../assets/clinicimg3.jpeg";
-import doctorbilalimage from "../assets/drhbrr.png";
+import doctorbilalimage from "../assets/drhbr.png";
+import doctorubaidimage from "../assets/drubaid.png"
 
 export const IMG = {
   hero: "",
@@ -15,7 +16,7 @@ export const IMG = {
   g3: clinicimg2,
   g4: clinicimg3,
   d0: doctorbilalimage,
-  d1: "",
+  d1: doctorubaidimage,
   d2: "",
   d3: "",
   d4: "",
@@ -30,10 +31,10 @@ export const DEPTS = [
     f: "Medicine",
   },
   {
-    k: "ortho",
-    n: "Orthopedic Surgery & Bone Care",
-    d: "Diagnosis and surgical care for bones, joints, fractures and mobility.",
-    f: "Orthopedics",
+    k: "cardio",
+    n: "Cardiovascular, Cardiothoracic & Vascular Surgery",
+    d: "Surgical and vascular care for heart, blood vessel, varicose vein and dialysis access conditions.",
+    f: "Cardiovascular Surgery",
   },
   {
     k: "derm",
@@ -72,7 +73,7 @@ const RAW_DOCS = [
   {
     n: "Dr. Hafiz Bilal Rasool Ramay",
     r: "Nephrologist, Diabetologist & Consultant Physician",
-    q: "MBBS (K.E), MRCP (UK), FCPS (Nephrology), ESCE (UK)",
+    q: "MBBS (K.E), MRCP (UK), FCPS (Nephrology), ESCE (Nephrology)(UK) CHPE (LGU)",
     y: "11+",
     s: "4.9",
     f: "Medicine",
@@ -80,13 +81,13 @@ const RAW_DOCS = [
     c: "#0D9488,#0F766E",
   },
   {
-    n: "Dr. Zeeshan Saleem",
-    r: "Orthopedic Surgeon",
-    q: "MBBS, MS (Orth)",
-    y: "18+",
-    s: "4.7",
-    f: "Orthopedics",
-    t: "Orthopedics",
+    n: "Dr. Ubaid Ullah",
+    r: "Consultant Cardiothoracic & Vascular Surgeon",
+    q: "B.Sc, MBBS, MS (Cardiothoracic Surgery)",
+    y: "14+",
+    s: "5.0",
+    f: "Cardiovascular Surgery",
+    t: "Cardiothoracic & Vascular Surgeon",
     c: "#0F172A,#334155",
   },
   {
@@ -167,9 +168,9 @@ export const TESTI = [
   },
   {
     n: "Imran S.",
-    d: "Patient • Orthopedics",
-    q: "I was worried about my knee, but the consultation was thorough and reassuring. I would recommend Ramay Clinic to family.",
-    r: 4,
+    d: "Patient • Cardiovascular Surgery",
+    q: "I was worried about my vascular symptoms, but the consultation was thorough and reassuring. I would recommend Ramay Clinic to family.",
+    r: 5,
   },
   {
     n: "Hira A.",
@@ -200,7 +201,7 @@ export const FAQ = [
   ],
   [
     "Which departments do you have?",
-    "Internal Medicine, Nephrology & Diabetes; Orthopedic Surgery & Bone Care; Dermatology & Cosmetology; Pediatrics & Child Care; Physiotherapy & Rehabilitation; and Clinical Psychology & Counseling.",
+    "Internal Medicine, Nephrology & Diabetes; Cardiovascular, Cardiothoracic & Vascular Surgery; Dermatology & Cosmetology; Pediatrics & Child Care; Physiotherapy & Rehabilitation; and Clinical Psychology & Counseling.",
   ],
   [
     "Where are you located?",
@@ -233,16 +234,25 @@ export const BIO = [
     b: "Dr. Hafiz Bilal Rasool Ramay is a nephrologist, diabetologist and consultant physician with more than 11 years of experience. His training spans MBBS (K.E), MRCP (UK), FCPS in Nephrology and ESCE (UK), and he cares for adults at Ramay Clinic.",
     a: [
       "Kidney disease care",
-      "Diabetes management",
-      "Blood pressure and general adult medicine",
+      "Kidney Failure",
+      "Hypertension",
+      "Diabetes Management",
+      "Electrolyte disorders",
+      "Dialysis Management",
+      "Proteinuria",
+      "Edema",
     ],
   },
   {
-    b: "Dr. Zeeshan Saleem is an orthopedic surgeon with more than 18 years of experience, qualified with an MBBS and MS (Orth). He is the longest-practising specialist on our team.",
+    b: "Dr. Ubaid Ullah is a cardiovascular, cardiothoracic and vascular surgeon with over 14 years of clinical experience, holding an MBBS and MS in Cardiothoracic Surgery (UHS Lahore) with consultant experience at leading cardiac and tertiary centers.",
     a: [
-      "Fractures and injuries",
-      "Joint and bone pain",
-      "Orthopedic surgery and follow-up care",
+      "Blockage in the arteries of the heart",
+      "Diabetic foot & vascular ulcers",
+      "Blockage in the carotid arteries",
+      "Blockage in the leg arteries",
+      "Aneurysm of the aorta",
+      "Varivose veins & spider veins",
+      "Deep vein thrombosis",
     ],
   },
   {

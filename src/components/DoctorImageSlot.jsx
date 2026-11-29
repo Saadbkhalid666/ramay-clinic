@@ -19,7 +19,7 @@ export default function DoctorImageSlot({ k, label, className = "" }) {
       {hasImage && (
         <>
           {/* Original background - only when image exists */}
-          <span className="[background:radial-gradient(720px_520px_at_78%_42%,rgba(13,148,136,0.38),transparent_65%),radial-gradient(520px_420px_at_8%_92%,rgba(217,119,6,0.16),transparent_70%),#0b1220] w-[16rem] absolute top-12 h-[26rem] rounded-tl-[6rem] rounded-br-[6rem] -skew-x-[10deg]"></span>
+          <span className="[background:radial-gradient(720px_520px_at_78%_42%,rgba(13,148,136,0.38),transparent_65%),radial-gradient(520px_420px_at_8%_92%,rgba(217,119,6,0.16),transparent_70%),#0b1220] w-full absolute   h-[27rem] rounded-tr-full rounded-br-full "></span>
 
           <img
             src={src}
