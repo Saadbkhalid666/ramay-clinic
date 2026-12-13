@@ -1,17 +1,21 @@
+
 /* ===== ADD YOUR IMAGES HERE =====
    Paste an image link or a data: URI between the quotes. Empty = placeholder shows.
-   hero = hero photo, g1-g4 = gallery, d0-d5 = doctors in card order
-   (Hafiz, Ubaid, Adeel, Asmaa, Rafia, Nuzhat) */
+   hero = hero photo, g1-g4 = gallery, d0-d6 = doctors in card order
+   (Hafiz, Ubaid, Adeel, Asmaa, Rafia, Zeeshan, Saida)
+*/
+
 import clinicimg from "../assets/clinicimg.jpg";
 import clinicimg1 from "../assets/clinicimg1.jpg";
 import clinicimg2 from "../assets/clinicimg2.jpg";
 import clinicimg3 from "../assets/clinicimg3.jpeg";
+
 import doctorbilalimage from "../assets/drhbr.png";
-import doctorubaidimage from "../assets/drubaid.png"
-import doctoradeelimage from "../assets/dradeel.png"
-import doctorrafiaimage from "../assets/drrafya.png"
-import doctorzeeshanimage from "../assets/drzeeshansaleem.png"
-import doctorasmaavatar from "../assets/drasma.png"
+import doctorubaidimage from "../assets/drubaid.png";
+import doctoradeelimage from "../assets/dradeel.png";
+import doctorrafiaimage from "../assets/drrafya.png";
+import doctorzeeshanimage from "../assets/drzeeshansaleem.png";
+import doctorasmaavatar from "../assets/drasma.png";
 
 export const IMG = {
   hero: "",
@@ -19,12 +23,14 @@ export const IMG = {
   g2: clinicimg1,
   g3: clinicimg2,
   g4: clinicimg3,
+
   d0: doctorbilalimage,
   d1: doctorubaidimage,
   d2: doctoradeelimage,
   d3: doctorasmaavatar,
   d4: doctorrafiaimage,
   d5: doctorzeeshanimage,
+   
 };
 
 export const DEPTS = [
@@ -58,11 +64,12 @@ export const DEPTS = [
     d: "Hands-on therapy and recovery programs after injury or surgery.",
     f: "Physiotherapy",
   },
+ 
   {
-    k: "psych",
-    n: "Clinical Psychology & Counseling",
-    d: "Confidential counseling and therapy for stress, anxiety and wellbeing.",
-    f: "Psychology",
+    k: "ortho",
+    n: "Orthopedics",
+    d: "Assessment and treatment of bone, joint and musculoskeletal conditions.",
+    f: "Orthopedics",
   },
 ];
 
@@ -77,7 +84,7 @@ const RAW_DOCS = [
   {
     n: "Dr. Hafiz Bilal Rasool Ramay",
     r: "Nephrologist, Diabetologist & Consultant Physician",
-    q: "MBBS (K.E), MRCP (UK), FCPS (Nephrology), ESCE (Nephrology)(UK) CHPE (LGU)",
+    q: "MBBS (K.E), MRCP (UK), FCPS (Nephrology), ESCE (Nephrology) (UK), CHPE (LGU)",
     y: "11+",
     s: "4.9",
     f: "Medicine",
@@ -107,7 +114,7 @@ const RAW_DOCS = [
   {
     n: "Dr. Asmaa Batool Ramay",
     r: "Dermatologist & Cosmetologist",
-    q: "MBBS, FCPS",
+    q: "MBBS (FJMU), FCPS (Dermatology)",
     y: "7+",
     s: "5.0",
     f: "Dermatology",
@@ -116,31 +123,36 @@ const RAW_DOCS = [
   },
   {
     n: "Dr. Rafia Sultana",
-    r: "Physiotherapist",
-    q: "DPT, MS-OMPT",
+    r: "Consultant Orthopedic Physiotherapist",
+    q: "DPT, MS-OMPT, EBP Practitioner | HCPS, CORU & AHPC Registered",
     y: "6+",
     s: "5.0",
     f: "Physiotherapy",
-    t: "Physiotherapy",
+    t: "Physiotherapy & Rehabilitation",
     c: "#334155,#0D9488",
   },
   {
-    n: "Nuzhat Shaheen",
-    r: "Clinical Psychologist",
-    q: "ADCP, MSc Psychology, MSCP",
-    y: "7+",
-    s: null,
-    f: "Psychology",
-    t: "Psychology",
+    n: "Dr. Zeeshan Saleem",
+    r: "Orthopedic Surgeon",
+    q: "MBBS, MS (Orth)",
+    y: "18+",
+    s: "4.7",
+    f: "Orthopedics",
+    t: "Orthopedics",
     c: "#B45309,#0F172A",
   },
+   
 ];
 
-export const DOCS = RAW_DOCS.map((d, i) => ({ ...d, id: slug(d.n), i }));
+export const DOCS = RAW_DOCS.map((d, i) => ({
+  ...d,
+  id: slug(d.n),
+  i,
+}));
 
 export const FILTERS = ["All", ...DEPTS.map((d) => d.f)];
 
-/* initials for avatars, e.g. "Dr. Hafiz Bilal" -> "HB" */
+/* Initials for avatars */
 export const initials = (n) =>
   n
     .replace(/^Dr\.\s*/, "")
@@ -205,7 +217,7 @@ export const FAQ = [
   ],
   [
     "Which departments do you have?",
-    "Internal Medicine, Nephrology & Diabetes; Cardiovascular, Cardiothoracic & Vascular Surgery; Dermatology & Cosmetology; Pediatrics & Child Care; Physiotherapy & Rehabilitation; and Clinical Psychology & Counseling.",
+    "Internal Medicine, Nephrology & Diabetes; Cardiovascular, Cardiothoracic & Vascular Surgery; Dermatology & Cosmetology; Pediatrics & Child Care; Physiotherapy & Rehabilitation; Orthopedics; and Clinical Psychology & Counseling.",
   ],
   [
     "Where are you located?",
@@ -235,62 +247,74 @@ export const GALLERY = [
 /* Doctor bios, same order as DOCS */
 export const BIO = [
   {
-    b: "Dr. Hafiz Bilal Rasool Ramay is a nephrologist, diabetologist and consultant physician with more than 11 years of experience. His training spans MBBS (K.E), MRCP (UK), FCPS in Nephrology and ESCE (UK), and he cares for adults at Ramay Clinic.",
+    b: "Dr. Hafiz Bilal Rasool Ramay is a nephrologist, diabetologist and consultant physician with more than 11 years of experience. With qualifications including MBBS (K.E), MRCP (UK), FCPS in Nephrology and ESCE (UK), he provides comprehensive medical care with a focus on kidney health, diabetes and related conditions.",
     a: [
       "Kidney disease care",
-      "Kidney Failure",
+      "Kidney failure management",
       "Hypertension",
-      "Diabetes Management",
+      "Diabetes management",
       "Electrolyte disorders",
-      "Dialysis Management",
+      "Dialysis management",
       "Proteinuria",
       "Edema",
     ],
   },
   {
-    b: "Dr. Ubaid Ullah is a cardiovascular, cardiothoracic and vascular surgeon with over 14 years of clinical experience, holding an MBBS and MS in Cardiothoracic Surgery (UHS Lahore) with consultant experience at leading cardiac and tertiary centers.",
+    b: "Dr. Ubaid Ullah is a Consultant Cardiothoracic and Vascular Surgeon with over 14 years of clinical experience. He holds an MBBS and MS in Cardiothoracic Surgery (UHS Lahore), providing surgical consultation and care for cardiovascular and vascular conditions.",
     a: [
       "Blockage in the arteries of the heart",
-      "Diabetic foot & vascular ulcers",
+      "Diabetic foot and vascular ulcers",
       "Blockage in the carotid arteries",
       "Blockage in the leg arteries",
       "Aneurysm of the aorta",
-      "Varivose veins & spider veins",
+      "Varicose veins and spider veins",
       "Deep vein thrombosis",
     ],
   },
   {
-    b: "Dr. Adeel Masoud is a pediatrician with more than 13 years of experience, holding an MBBS, DCH and FCPS (Paediatrics). He looks after the health of infants, children and growing families.",
+    b: "Dr. Adeel Masoud is a Pediatrician with more than 13 years of experience, holding an MBBS, DCH and FCPS (Paediatrics). He provides medical care for newborns, infants and children, supporting healthy growth and development through preventive care and treatment.",
     a: [
       "Newborn and infant care",
       "Childhood illnesses and growth",
       "Vaccination and routine check-ups",
+      "Child health assessments",
+      "Common childhood infections",
     ],
   },
   {
-    b: "Dr. Asmaa Batool Ramay is a dermatologist and cosmetologist with more than 7 years of experience, qualified with an MBBS and FCPS.",
+    b: "Dr. Asmaa Batool Ramay is a Dermatologist and Cosmetologist with more than 7 years of experience. She holds an MBBS from FJMU and FCPS in Dermatology, providing professional care for skin, hair and nail conditions alongside cosmetic dermatology services.",
     a: [
       "Skin, hair and nail conditions",
       "Acne and pigmentation",
       "Cosmetic dermatology",
+      "Melasma and psoriasis",
     ],
   },
   {
-    b: "Dr. Rafia Sultana is a physiotherapist with more than 6 years of experience, holding a DPT and MS-OMPT.",
+    b: "Dr. Rafia Sultana is a qualified Consultant Orthopedic Physiotherapist with over 6 years of experience, holding a DPT and MS-OMPT. She is registered with the HCPS register, CORU and AHPC, and holds additional certifications in Cupping Therapy, Dry Needling (UK), Taping Therapy (UK), Acupuncture and Chiropractic techniques. She is also a Clinical Researcher and Clinical Instructor.",
     a: [
+      "Orthopedic physiotherapy",
       "Rehabilitation after injury or surgery",
       "Back, neck and joint pain",
-      "Mobility and strengthening programs",
+      "Musculoskeletal conditions",
+      "Pain management and mobility improvement",
+      "Post-operative rehabilitation",
+      "Cupping therapy",
+      "Dry needling and taping therapy",
+      "Acupuncture techniques",
     ],
   },
   {
-    b: "Nuzhat Shaheen is a clinical psychologist with more than 7 years of experience, holding an ADCP, MSc Psychology and MSCP.",
+    b: "Dr. Zeeshan Saleem is an Orthopedic Surgeon with more than 18 years of experience, holding an MBBS and MS in Orthopedics. He provides consultation and medical care for bone, joint and musculoskeletal conditions, helping patients manage orthopedic problems and improve mobility.",
     a: [
-      "Counseling and therapy",
-      "Stress, anxiety and low mood",
-      "Support for children and adults",
+      "Bone and joint conditions",
+      "Orthopedic consultations",
+      "Musculoskeletal disorders",
+      "Joint pain and mobility problems",
+      "Orthopedic injury assessment",
     ],
   },
+    
 ];
 
 export const CLINIC = {
