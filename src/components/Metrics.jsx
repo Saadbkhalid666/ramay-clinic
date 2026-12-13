@@ -16,7 +16,7 @@ export default function Metrics() {
             key={label}
             className="py-[30px] px-[18px] text-center border-r border-line last:border-r-0 m700:[&:nth-child(2)]:border-r-0 m700:[&:nth-child(-n+2)]:border-b"
           >
-            <b className="block font-h font-extrabold text-[length:clamp(26px,3.4vw,38px)] leading-[normal] text-teal">
+            <b className="block font-h font-extrabold text-[length:clamp(20px,3.4vw,38px)]  md:text-[length:clamp(26px,3.4vw,38px)] leading-[normal] text-teal">
               <CountUp
                 from={0}
                 to={count}
