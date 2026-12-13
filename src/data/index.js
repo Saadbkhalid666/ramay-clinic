@@ -8,6 +8,10 @@ import clinicimg2 from "../assets/clinicimg2.jpg";
 import clinicimg3 from "../assets/clinicimg3.jpeg";
 import doctorbilalimage from "../assets/drhbr.png";
 import doctorubaidimage from "../assets/drubaid.png"
+import doctoradeelimage from "../assets/dradeel.png"
+import doctorrafiaimage from "../assets/drrafya.png"
+import doctorzeeshanimage from "../assets/drzeeshansaleem.png"
+import doctorasmaavatar from "../assets/drasma.png"
 
 export const IMG = {
   hero: "",
@@ -17,10 +21,10 @@ export const IMG = {
   g4: clinicimg3,
   d0: doctorbilalimage,
   d1: doctorubaidimage,
-  d2: "",
-  d3: "",
-  d4: "",
-  d5: "",
+  d2: doctoradeelimage,
+  d3: doctorasmaavatar,
+  d4: doctorrafiaimage,
+  d5: doctorzeeshanimage,
 };
 
 export const DEPTS = [
