@@ -1,6 +1,7 @@
 import { BIO, CLINIC, DOCS } from "../data";
 import { useBooking } from "../hooks/BookingContext";
 import { btn, card, CHIP, tag } from "../ui";
+import Reveal from "./Reveal";
 import DoctorImageSlot from "./DoctorImageSlot";
 
 export default function DoctorProfile({ index: i }) {
@@ -20,6 +21,7 @@ export default function DoctorProfile({ index: i }) {
         ← All doctors
       </a>
       <div className="grid grid-cols-[340px_1fr] gap-11 items-start m860:grid-cols-1 ">
+        <Reveal x={-24} y={0}>
         <aside>
           <DoctorImageSlot k={"d" + i} label={d.n} className="aspect-[4/5] rounded-3xl " />
           <div className={`${card} p-[22px] mt-[18px] text-[14.5px] text-muted`}>
@@ -35,7 +37,9 @@ export default function DoctorProfile({ index: i }) {
             </p>
           </div>
         </aside>
+        </Reveal>
 
+        <Reveal delay={0.12}>
         <div>
           <span className={tag}>{d.t}</span>
           <h1 className="text-[length:clamp(30px,4.4vw,44px)] font-extrabold mt-3 mb-[6px]">
@@ -93,6 +97,7 @@ export default function DoctorProfile({ index: i }) {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </div>
   );

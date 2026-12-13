@@ -2,6 +2,7 @@ import { DEPTS } from "../data";
 import { useBooking } from "../hooks/BookingContext";
 import useTilt, { TILT } from "../hooks/useTilt";
 import { card, GRID3, ico } from "../ui";
+import Reveal from "./Reveal";
 import DeptIcon from "./DeptIcon";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
@@ -12,7 +13,7 @@ function DeptCard({ dept }) {
   return (
     <article
       ref={ref}
-      className={`${card} p-7 hover:border-teal hover:shadow-[0_22px_40px_-26px_rgba(13,148,136,0.55)] ${
+      className={`${card} h-full p-7 hover:border-teal hover:shadow-[0_22px_40px_-26px_rgba(13,148,136,0.55)] ${
         tilting
           ? TILT
           : "transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-[5px]"
@@ -36,13 +37,15 @@ function DeptCard({ dept }) {
 export default function Departments() {
   return (
     <Section id="departments">
-      <SectionHeader title="Medical departments">
+      <Reveal><SectionHeader title="Medical departments">
         Six departments, one coordinated team, so your family doesn’t have to
         travel across the city for answers.
-      </SectionHeader>
+      </SectionHeader></Reveal>
       <div className={GRID3}>
-        {DEPTS.map((d) => (
-          <DeptCard key={d.k} dept={d} />
+        {DEPTS.map((d, n) => (
+          <Reveal key={d.k} delay={(n % 3) * 0.09} className="h-full">
+            <DeptCard dept={d} />
+          </Reveal>
         ))}
       </div>
     </Section>

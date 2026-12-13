@@ -1,9 +1,9 @@
 // Post-build: per-doctor static HTML (title/meta/JSON-LD), sitemap.xml, robots.txt
-import { createServer } from "vite";
+import { createServer, loadEnv } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE = (process.env.VITE_SITE_URL || "").replace(/\/$/, "");
+const SITE = (process.env.VITE_SITE_URL || loadEnv("production", process.cwd(), "VITE_").VITE_SITE_URL || "").replace(/\/$/, "");
 if (!SITE) {
   console.error("VITE_SITE_URL is not set (e.g. https://yourdomain.com). Set it and rebuild.");
   process.exit(1);
