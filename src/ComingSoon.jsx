@@ -8,9 +8,7 @@ import {
 } from "react-icons/fi";
 import { FaFacebookF, FaStethoscope } from "react-icons/fa";
 import "./ComingSoon.css";
-
-// Change this to the clinic's confirmed launch date.
-// Format: YYYY-MM-DDTHH:mm:ss+05:00
+ 
 const LAUNCH_DATE = new Date("2026-12-13T00:00:00+10:45").getTime();
 
 const getTimeLeft = () => {
