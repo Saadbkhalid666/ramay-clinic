@@ -1,11 +1,11 @@
-import CountUp from "./CountUp.jsx";
+import CountUp from "./CountUp";
 
 const METRICS = [
   ["6+", "Medical Specialties", 6, "+"],
   ["1,000+", "Verified Reviews", 1000, "+"],
   ["Up to 18 Yrs", "Experience", 18, " Yrs", "Up to "],
   ["24/7", "Medical Store", 24, "/7"],
-];
+]; 
 
 export default function Metrics() {
   return (
