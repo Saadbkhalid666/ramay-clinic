@@ -1,16 +1,18 @@
+import { useNavigate } from "react-router-dom";
 import { IMG, initials } from "../data";
 import { useBooking } from "../hooks/BookingContext";
 import useTilt, { TILT } from "../hooks/useTilt";
 import { btn, cardBase, tag } from "../ui";
 
 export default function DoctorCard({ doc }) {
+  const navigate = useNavigate();
   const { openBooking } = useBooking();
   const [ref, tilting] = useTilt();
   const photo = IMG["d" + doc.i];
 
   /* whole card opens the profile, except clicks on its own links/buttons */
   const onCardClick = (e) => {
-    if (!e.target.closest("a,button")) location.hash = "doctor-" + doc.id;
+    if (!e.target.closest("a,button")) navigate(`/doctors/${doc.id}`);
   };
 
   return (
@@ -30,13 +32,13 @@ export default function DoctorCard({ doc }) {
           aria-hidden="true"
         >
           {photo ? (
-            <img src={photo} alt="" className="w-full h-full object-cover" />
+            <img src={photo} alt={doc.n} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           ) : (
             initials(doc.n)
           )}
         </div>
         <h3 className="text-[18px]">
-          <a href={`#doctor-${doc.id}`} className="hover:text-teal">
+          <a href={`/doctors/${doc.id}`} className="hover:text-teal">
             {doc.n}
           </a>
         </h3>
@@ -60,7 +62,7 @@ export default function DoctorCard({ doc }) {
         )}
       </div>
       <div className="grid grid-cols-2 gap-[10px]">
-        <a className={`${btn("s")} w-full`} href={`#doctor-${doc.id}`}>
+        <a className={`${btn("s")} w-full`} href={`/doctors/${doc.id}`}>
           View Profile
         </a>
         <button

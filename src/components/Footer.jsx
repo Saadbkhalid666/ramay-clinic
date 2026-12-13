@@ -21,20 +21,20 @@ export default function Footer() {
           </div>
           <div>
             <h4 className={H4}>Departments</h4>
-            <a className={LINK} href="#departments">Internal Medicine &amp; Nephrology</a>
-            <a className={LINK} href="#departments">Orthopedic Surgery</a>
-            <a className={LINK} href="#departments">Dermatology</a>
-            <a className={LINK} href="#departments">Pediatrics</a>
-            <a className={LINK} href="#departments">Physiotherapy</a>
-            <a className={LINK} href="#departments">Clinical Psychology</a>
+            <a className={LINK} href="/#departments">Internal Medicine &amp; Nephrology</a>
+            <a className={LINK} href="/#departments">Orthopedic Surgery</a>
+            <a className={LINK} href="/#departments">Dermatology</a>
+            <a className={LINK} href="/#departments">Pediatrics</a>
+            <a className={LINK} href="/#departments">Physiotherapy</a>
+            <a className={LINK} href="/#departments">Clinical Psychology</a>
           </div>
           <div>
             <h4 className={H4}>Quick links</h4>
-            <a className={LINK} href="#doctors">Our Doctors</a>
-            <a className={LINK} href="#pharmacy">Pharmacy</a>
-            <a className={LINK} href="#location">Location</a>
-            <a className={LINK} href="#reviews">Reviews</a>
-            <a className={LINK} href="#faq">FAQs</a>
+            <a className={LINK} href="/#doctors">Our Doctors</a>
+            <a className={LINK} href="/#pharmacy">Pharmacy</a>
+            <a className={LINK} href="/#location">Location</a>
+            <a className={LINK} href="/#reviews">Reviews</a>
+            <a className={LINK} href="/#faq">FAQs</a>
             <a
               className={LINK}
               href="#"

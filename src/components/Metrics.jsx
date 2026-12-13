@@ -1,4 +1,4 @@
-import CountUp from "./CountUP";
+import CountUp from "./CountUp";
 
 const METRICS = [
   ["6+", "Medical Specialties", 6, "+"],

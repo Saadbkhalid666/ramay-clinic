@@ -15,7 +15,7 @@ export default function DoctorProfile({ index: i }) {
     <div className="max-w-[1160px] mx-auto pt-10 px-[22px] pb-[84px]">
       <a
         className="inline-block font-h font-semibold text-sm leading-[normal] text-teal mb-[22px]"
-        href="#doctors"
+        href="/#doctors"
       >
         ← All doctors
       </a>
@@ -87,7 +87,7 @@ export default function DoctorProfile({ index: i }) {
           <h2 className="text-[21px] mt-[30px] mb-[10px]">Other specialists</h2>
           <div className="flex flex-wrap gap-[10px]">
             {DOCS.filter((x) => x.i !== i).map((x) => (
-              <a key={x.id} className={`${CHIP} inline-block`} href={`#doctor-${x.id}`}>
+              <a key={x.id} className={`${CHIP} inline-block`} href={`/doctors/${x.id}`}>
                 {x.n}
               </a>
             ))}

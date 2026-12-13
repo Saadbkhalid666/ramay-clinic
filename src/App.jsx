@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { DOCS } from "./data";
 import { BookingProvider } from "./hooks/BookingContext";
-import useHashRoute from "./hooks/useHashRoute";
+import { HOME_SEO, docSeo, docLd } from "./seo";
 
 import BookingModal from "./components/BookingModal";
 import Departments from "./components/Departments";
@@ -16,57 +17,76 @@ import MobileDock from "./components/MobileDock";
 import Navbar from "./components/Navbar";
 import Pharmacy from "./components/Pharmacy";
 import Testimonials from "./components/Testimonials";
-import ComingSoon from "./ComingSoon";
 
-const HOME_TITLE = "Ramay Clinic – The Caring Specialists";
+const SITE = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, "");
+
+function setMeta(sel, attr, val) {
+  const el = document.head.querySelector(sel);
+  if (el) el.setAttribute(attr, val);
+}
+
+function applySeo(seo, ld) {
+  document.title = seo.title;
+  const url = SITE + seo.path;
+  setMeta('meta[name="description"]', "content", seo.description);
+  setMeta('link[rel="canonical"]', "href", url);
+  setMeta('meta[property="og:title"]', "content", seo.title);
+  setMeta('meta[property="og:description"]', "content", seo.description);
+  setMeta('meta[property="og:url"]', "content", url);
+  setMeta('meta[name="twitter:title"]', "content", seo.title);
+  setMeta('meta[name="twitter:description"]', "content", seo.description);
+  let s = document.getElementById("route-ld");
+  if (!ld) return s && s.remove();
+  if (!s) {
+    s = document.createElement("script");
+    s.id = "route-ld";
+    s.type = "application/ld+json";
+    document.head.appendChild(s);
+  }
+  s.textContent = JSON.stringify(ld);
+}
 
 export default function App() {
-  const hash = useHashRoute();
-  const pathname = window.location.pathname;
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
 
-  const isComingSoon = pathname === "/";
-  const isHome = pathname === "/home";
-
-  const profileIndex = DOCS.findIndex(
-    (d) => "doctor-" + d.id === hash
-  );
-
+  const m = pathname.match(/^\/doctors\/([^/]+)\/?$/);
+  const profileIndex = m ? DOCS.findIndex((d) => d.id === m[1]) : -1;
   const isProfile = profileIndex >= 0;
+  const isHome = pathname === "/";
   const wasProfile = useRef(false);
 
+  /* Real, crawlable links: handle internal clicks client-side */
   useEffect(() => {
-    if (isComingSoon) {
-      document.title = "Coming Soon – Ramay Clinic";
-      return;
-    }
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+      const href = a.getAttribute("href");
+      if (!href || href[0] !== "/" || href[1] === "/") return;
+      e.preventDefault();
+      navigate(href);
+      if (href === "/") window.scrollTo(0, 0);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [navigate]);
 
+  useEffect(() => {
     if (isProfile) {
-      document.title = DOCS[profileIndex].n + " – Ramay Clinic";
+      const d = DOCS[profileIndex];
+      applySeo(docSeo(d), docLd(d, SITE));
       window.scrollTo(0, 0);
     } else {
-      document.title = HOME_TITLE;
-
-      const el = hash && document.getElementById(hash);
-
+      applySeo(HOME_SEO, null);
+      const el = hash && document.getElementById(hash.slice(1));
       if (el) el.scrollIntoView();
       else if (wasProfile.current) window.scrollTo(0, 0);
     }
-
     wasProfile.current = isProfile;
-  }, [hash, pathname, isProfile, profileIndex, isComingSoon]);
+  }, [pathname, hash, isProfile, profileIndex]);
 
-  // Root URL: Coming Soon
-  if (isComingSoon) {
-    return <ComingSoon />;
-  }
+  if (!isHome && !isProfile) return <Navigate to="/" replace />;
 
-  // Unknown URL
-  if (!isHome) {
-    window.history.replaceState(null, "", "/");
-    return <ComingSoon />;
-  }
-
-  // /home: Complete website
   return (
     <BookingProvider>
       <div className="m700:pb-[84px]">

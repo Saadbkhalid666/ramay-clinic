@@ -2,7 +2,8 @@ import { useState } from "react";
 import { IMG } from "../data";
 import { useBooking } from "../hooks/BookingContext";
 import { btn, btnGhost, dot, wrap } from "../ui";
-import HeroScene from "./HeroScene";
+import { lazy, Suspense } from "react";
+const HeroScene = lazy(() => import("./HeroScene"));
 
 /* floating stat cards around the hero visual */
 const FLOAT =
@@ -40,7 +41,7 @@ export default function Hero() {
             <button className={btn("p")} onClick={() => openBooking()}>
               Book an Appointment
             </button>
-            <a className={btnGhost} href="#doctors">
+            <a className={btnGhost} href="/#doctors">
               View Our Doctors
             </a>
           </div>
@@ -118,12 +119,14 @@ export default function Hero() {
             </svg>
           </div>
 
-          <HeroScene onReady={() => setGlOn(true)} />
+          <Suspense fallback={null}><HeroScene onReady={() => setGlOn(true)} /></Suspense>
 
           {IMG.hero && (
             <img
               src={IMG.hero}
-              alt="Ramay Clinic"
+              alt="Ramay Clinic building and team, Bedian Road, Lahore"
+              fetchPriority="high"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover rounded-[36px]"
             />
           )}

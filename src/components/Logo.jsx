@@ -9,7 +9,7 @@ export default function Logo({ href, ariaLabel, className = "", nameColor, subCo
       aria-label={ariaLabel}
     >
       <span className="w-[42px] h-[42px] rounded-[14px]   grid place-items-center">
-       <img src={rclogo} alt="Ramay Clinic" />
+       <img src={rclogo} alt="Ramay Clinic" className="rounded-full" />
       </span>
       <span>
         <b

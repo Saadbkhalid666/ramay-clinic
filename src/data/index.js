@@ -10,12 +10,12 @@ import clinicimg1 from "../assets/clinicimg1.jpg";
 import clinicimg2 from "../assets/clinicimg2.jpg";
 import clinicimg3 from "../assets/clinicimg3.jpeg";
 
-import doctorbilalimage from "../assets/drhbr.png";
-import doctorubaidimage from "../assets/drubaid.png";
-import doctoradeelimage from "../assets/dradeel.png";
-import doctorrafiaimage from "../assets/drrafya.png";
-import doctorzeeshanimage from "../assets/drzeeshansaleem.png";
-import doctorasmaavatar from "../assets/drasma.png";
+import doctorbilalimage from "../assets/drhbr.webp";
+import doctorubaidimage from "../assets/drubaid.webp";
+import doctoradeelimage from "../assets/dradeel.webp";
+import doctorrafiaimage from "../assets/drrafya.webp";
+import doctorzeeshanimage from "../assets/drzeeshansaleem.webp";
+import doctorasmaavatar from "../assets/drasma.webp";
 
 export const IMG = {
   hero: "",

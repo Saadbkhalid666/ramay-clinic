@@ -1,7 +1,8 @@
 import { CLINIC } from "../data";
 import { btn } from "../ui";
 import Location from "./Location";
-import PharmacyScene from "./PharmacyScene";
+import { lazy, Suspense } from "react";
+const PharmacyScene = lazy(() => import("./PharmacyScene"));
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
@@ -13,7 +14,7 @@ export default function Pharmacy() {
         medical store never closes.
       </SectionHeader>
       <div className="relative overflow-hidden rounded-[32px] text-white p-[46px] m700:py-[30px] m700:px-6 mb-6 min-h-[280px] grid items-center [background:radial-gradient(620px_320px_at_88%_30%,rgba(13,148,136,0.42),transparent_65%),#0b1220]">
-        <PharmacyScene />
+        <Suspense fallback={null}><PharmacyScene /></Suspense>
         <div className="relative z-[2] max-w-[480px]">
           <span className="block font-h font-extrabold text-[length:clamp(56px,9vw,100px)] leading-none text-[#5eead4] tracking-[-0.04em] mb-2">
             24/7

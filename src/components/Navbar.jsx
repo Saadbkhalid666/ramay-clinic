@@ -6,11 +6,11 @@ import { btn, wrap } from "../ui";
 import Logo from "./Logo";
 
 const LINKS = [
-  ["#departments", "Departments"],
-  ["#doctors", "Our Doctors"],
-  ["#pharmacy", "Pharmacy"],
-  ["#reviews", "Reviews"],
-  ["#faq", "FAQs"],
+  ["/#departments", "Departments"],
+  ["/#doctors", "Our Doctors"],
+  ["/#pharmacy", "Pharmacy"],
+  ["/#reviews", "Reviews"],
+  ["/#faq", "FAQs"],
 ];
 
 const navVariants = {
@@ -87,7 +87,7 @@ export default function Navbar() {
       >
         {/* Logo */}
         <motion.div variants={itemVariants}>
-          <Logo href="#top" ariaLabel="Ramay Clinic home" />
+          <Logo href="/" ariaLabel="Ramay Clinic home" />
         </motion.div>
 
         {/* Navigation links */}
